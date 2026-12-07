@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おはよう</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f8fe8">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 朝の台所で声をかけてくれる、やさしくて元気な大人
+   IDEA: 毎朝ひく「おみくじ」の紙。凶は出ない
+   PICTURE: 上る朝日と、ひらく細長いおみくじ
+   COLOUR and TYPE: 朝焼けのオレンジ、空の青、紙の白。Zen Maru Gothic
+   LAYOUT: スマホ1列。上に朝日、下に操作 */
+:root{color-scheme:light dark;--sky:light-dark(#2f8fe8,#0f2547);--sky2:light-dark(#ffb35c,#3b2a5c);--bg2:light-dark(#fff1e0,#1c1a33);--tint:#ffb35c;--sun:#ff7a2f;--paper:light-dark(#ffffff,#1b2238);--ink:light-dark(#1d2433,#eef1f8);--sub:light-dark(#5a6478,#a9b3c8);--line:light-dark(#e3e7ef,#2e3753);--acc:#e8455b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{min-height:100%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cg%20fill%3D%27%23fff%27%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2724%27%20r%3D%272%27%20opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%2740%27%20r%3D%271.5%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%27110%27%20r%3D%272.5%27%20opacity%3D%27.4%27%2F%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%27130%27%20r%3D%271.5%27%20opacity%3D%27.5%27%2F%3E%3Cpath%20d%3D%27M96%2092l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%27%20opacity%3D%27.55%27%2F%3E%3Cpath%20d%3D%27M30%20140a7%207%200%200%201%203-13%2010%2010%200%200%201%2018%201%206%206%200%200%201%202%2012z%27%20opacity%3D%27.18%27%2F%3E%3Cpath%20d%3D%27M118%2018a6%206%200%200%201%202-11%208%208%200%200%201%2015%201%205%205%200%200%201%202%2010z%27%20opacity%3D%27.16%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/160px 160px repeat,linear-gradient(180deg,var(--sky) 0,var(--sky2) 300px,var(--bg2) 620px,color-mix(in srgb,var(--tint) 26%,var(--bg2)) 100%);background-color:var(--bg2)}
+body{margin:0;color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 48px}
+h1,h2{font-weight:900;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:relative;height:210px;color:#fff}
+.top svg{position:absolute;inset:0;width:100%;height:100%}
+.top h1{position:absolute;left:20px;right:20px;bottom:22px;font-size:clamp(34px,10vw,48px);text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.top .date{position:absolute;left:22px;top:18px;font-size:14px;font-weight:700;opacity:.95}
+.langbtn{position:absolute;right:62px;top:10px;min-width:44px;height:44px;padding:0 12px;border-radius:22px;border:0;background:rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:14px}
+.gear{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:20px}
+.sunrise{animation:rise 1.6s ease-out both}
+@keyframes rise{from{transform:translateY(40px)}to{transform:none}}
+</style>
+<div class="wrap">
+<header class="top">
+<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g class="sunrise"><circle cx="300" cy="170" r="92" fill="#ffd27a" opacity=".35"/><circle cx="300" cy="170" r="62" fill="#ffb347"/><circle cx="300" cy="170" r="48" fill="#ff8a3d"/></g>
+<path d="M0 182 Q60 150 120 172 T240 168 T400 160 V210 H0Z" fill="#ffffff" opacity=".22"/>
+<path d="M0 196 Q90 176 180 192 T400 186 V210 H0Z" fill="#fff" opacity=".28"/>
+<ellipse cx="80" cy="60" rx="40" ry="12" fill="#fff" opacity=".55"/><ellipse cx="110" cy="52" rx="26" ry="10" fill="#fff" opacity=".55"/>
+</svg>
+<div class="date" id="date"></div>
+<button class="langbtn" id="langbtn"></button>
+<button class="gear" id="gear" aria-label="設定">⚙</button>
+<h1 id="appname">おはよう</h1>
+</header>
+<style>
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.nav button{min-height:60px;border-radius:14px;border:0;background:color-mix(in srgb,var(--paper) 90%,transparent);color:var(--ink);font-weight:900;font-size:14px;line-height:1.25;box-shadow:0 3px 10px rgba(20,40,80,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 6px;word-break:keep-all}
+.nav svg{width:26px;height:26px;flex:none}
+.trow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.trow svg{width:44px;height:44px}
+.trow b{font-size:15px;line-height:1.3}
+.bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--sky) 14%,transparent);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:5px}
+.cnt{font-weight:900;font-size:20px;white-space:nowrap}
+.praise{background:color-mix(in srgb,var(--sun) 16%,transparent);border-radius:14px;padding:14px;font-weight:700;margin:10px 0;line-height:1.6}
+.big{font-size:56px;font-weight:900;color:var(--acc);line-height:1;margin:10px 0 2px;text-align:center}
+.big+.note{text-align:center;margin-top:0}
+.sub{font-size:14px;color:var(--sub);margin:16px 0 0}
+.tops{display:flex;gap:6px;justify-content:center;margin-bottom:6px}.tops svg{width:52px;height:52px}
+.opt[aria-pressed=true] .ico{background:color-mix(in srgb,var(--sun) 25%,transparent)}
+</style>
+<nav class="nav" id="nav" hidden>
+<button id="btnDid"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12 13 2-9.5 9 2.3 13L24 34l-11.8 6 2.3-13L5 18l13-2Z" fill="#ffcf3f" stroke="#e0a92a" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="btnYesterday"></span></button>
+<button id="btnTally"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v10a10 10 0 0 1-20 0Z" fill="#ffcf3f"/><path d="M14 9H7c0 7 4 10 8 10M34 9h7c0 7-4 10-8 10" stroke="#e0a92a" stroke-width="3" fill="none"/><path d="M21 26h6v8h-6Z" fill="#e0a92a"/><rect x="13" y="34" width="22" height="8" rx="2" fill="#c98a4a"/><path d="M24 9l1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5Z" fill="#fff"/></svg><span data-t="btnSoFar"></span></button>
+</nav>
+<style>
+.inst{margin-top:10px;background:color-mix(in srgb,var(--paper) 94%,transparent);border-radius:16px;padding:14px 16px;box-shadow:0 3px 10px rgba(20,40,80,.12);border:2px dashed var(--sun)}
+.inst h3{margin:0 0 6px;font-size:17px}
+.inst ol{margin:6px 0;padding-left:1.4em}.inst li{margin:4px 0}
+.inst .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.inst .row button{flex:1 1 140px;min-height:46px;border-radius:12px;font-weight:900;font-size:15px}
+.inst .yes{border:0;background:var(--sun);color:#fff}
+.inst .no{border:2px solid var(--line);background:transparent;color:var(--sub)}
+.shareic{display:inline-block;width:22px;height:22px;vertical-align:-5px}
+</style>
+<div class="inst" id="inst" hidden></div>
+
+<style>
+.card{background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-top:14px;box-shadow:0 6px 24px rgba(20,40,80,.08)}
+.card h2{font-size:clamp(23px,7vw,28px);margin-bottom:6px;text-wrap:balance}
+.note{color:var(--sub);font-size:14px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);min-height:48px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 90px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 14%,transparent)}
+.go{display:block;width:100%;margin-top:22px;min-height:54px;border:0;border-radius:16px;background:var(--sun);color:#fff;font-size:19px;font-weight:900;box-shadow:0 4px 0 #c8541a}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #c8541a}
+.ghost{background:transparent;border:0;color:var(--sub);text-decoration:underline;min-height:44px;margin-top:8px;width:100%}
+</style>
+<section id="setup" class="card" hidden>
+<h2 data-t="setupTitle"></h2>
+<p class="note" data-t="setupNote"></p>
+<label for="lang" data-t="language"></label>
+<select id="lang"></select>
+<label for="nick" data-t="nick"></label>
+<input id="nick" maxlength="12">
+<label for="grade" data-t="grade"></label>
+<select id="grade"></select>
+<label data-t="sex"></label>
+<div class="seg" id="sex">
+<button data-v="m" aria-pressed="false" data-t="male"></button><button data-v="f" aria-pressed="false" data-t="female"></button><button data-v="x" aria-pressed="true" data-t="secret"></button>
+</div>
+<button class="go" id="saveSetup" data-t="ok"></button>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.tabs button{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:64px;padding:12px 8px;word-break:keep-all;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.opt:hover{border-color:var(--sun)}
+.ico{flex:none;width:60px;height:60px;border-radius:14px;display:grid;place-items:center;background:light-dark(#f2f5fa,#26304a)}
+.ico svg{width:50px;height:50px}
+.opt[aria-pressed=true]{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,transparent)}
+.chosen{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px;color:var(--sub);font-size:14px}
+.chosen .ico{width:44px;height:44px}.chosen .ico svg{width:36px;height:36px}
+.opt b{display:block;font-size:15px;line-height:1.3}
+.opt small{display:block;color:var(--sub);font-size:13px;line-height:1.3}
+</style>
+<section id="ask" class="card" hidden>
+<h2 id="hello"></h2>
+<p class="note" data-t="askNote"></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="grid" id="opts"></div>
+</section>
+
+<style>
+.slip{position:relative;background:var(--paper);border-radius:6px;margin-top:14px;padding:26px 20px 24px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,40,80,.12);transform-origin:top;animation:open .7s ease-out both}
+@keyframes open{from{transform:scaleY(.08);opacity:0}to{transform:none;opacity:1}}
+.slip::before,.slip::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,var(--acc) 0 10px,transparent 10px 16px);opacity:.8}
+.slip::before{top:0}.slip::after{bottom:0}
+.rank{text-align:center;font-size:52px;font-weight:900;color:var(--acc);line-height:1;margin:6px 0 2px}
+.rank+p{text-align:center;margin:0 0 12px;color:var(--sub);font-size:14px}
+.blk{border-top:1px dashed var(--line);padding:14px 0 4px}
+.blk h3{margin:0 0 4px;font-size:14px;color:var(--sub);font-weight:700}
+.quote{font-size:21px;font-weight:900;line-height:1.5;margin:4px 0}
+.who{text-align:right;font-weight:700;margin:0}
+.mean{color:var(--sub);font-size:15px;margin:6px 0 0}
+.lucky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lucky>div{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--sky) 10%,transparent);border-radius:12px;padding:8px 10px;line-height:1.35}
+.lucky svg{flex:none;width:44px;height:44px}
+.lucky small{display:block;color:var(--sub);font-size:13px}
+.prophecy{font-size:19px;font-weight:900;line-height:1.55;color:var(--ink);background:color-mix(in srgb,var(--sun) 16%,transparent);border-radius:14px;padding:14px;margin-top:6px}
+.bye{text-align:center;font-size:30px;font-weight:900;color:var(--sun);margin-top:18px;animation:pop .5s ease-out both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+</style>
+<section id="result" hidden></section>
+<section id="did" class="card" hidden>
+<h2 data-t="didTitle"></h2>
+<p class="note" id="didNote"></p>
+<div class="grid" id="deedOpts"></div>
+<button class="go" id="saveDid"></button>
+<div id="didMsg"></div>
+<button class="ghost" id="didBack" data-t="back"></button>
+</section>
+<section id="tally" class="card" hidden></section>
+<style>
+.about{margin-top:28px;font-size:13px;color:var(--sub);text-align:center;padding:0 8px}
+.about summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700}
+.about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;text-align:left;margin:8px 0}
+.about dt{font-weight:700}.about dd{margin:0}
+</style>
+<div class="about"><p style="margin:0"><span data-t="footer"></span></p>
+<details><summary data-t="creditH"></summary><dl id="credit"></dl><p data-t="license"></p></details></div>
+</div>
+
+<script>
+/* 言語ファイルの受け口。lang/xx.js が OHAYO.add('xx', {...}) で登録します */
+window.OHAYO={langs:{},add(k,v){this.langs[k]=v}};
+</script>
+<script src="lang/ja.js"></script>
+<script src="lang/en.js"></script>
+<!-- 新しい言語を加えるときは、ここに1行足します。例：<script src="lang/fr.js"></script> -->
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('ohayo_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ohayo_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANGS=OHAYO.langs, codes=Object.keys(LANGS);
+const now=new Date();
+const today=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+
+/* 選択肢：[絵の名前, 気分]。文言は言語ファイルの items にあります */
+const CATS=[
+ [['red','genki'],['orange','waku'],['sky','calm'],['lavender','sleepy'],['pink','doki'],['gray','moya']],
+ [['rabbit','genki'],['dolphin','waku'],['turtle','calm'],['sloth','sleepy'],['hedgehog','doki'],['raincat','moya']],
+ [['sportscar','genki'],['bullettrain','waku'],['tram','calm'],['bus','sleepy'],['plane','doki'],['jam','moya']],
+ [['sunny','genki'],['squirrel','waku'],['cloud','calm'],['pillow','sleepy'],['wizard','doki'],['robot','moya']],
+ [['clear','genki'],['rainbow','waku'],['breeze','calm'],['stars','sleepy'],['thunder','doki'],['raincloud','moya']],
+ [['egg','genki'],['pancake','waku'],['onigiri','calm'],['soup','sleepy'],['soda','doki'],['toast','moya']],
+ [['drum','genki'],['trumpet','waku'],['cello','calm'],['musicbox','sleepy'],['piano','doki'],['recorder','moya']],
+ [['sunflower','genki'],['sprout','waku'],['tree','calm'],['bud','sleepy'],['dandelion','doki'],['hydrangea','moya']]
+];
+/* その日に見せる分類を4つ、日付で決める（同じ日は何度開いても同じ並び） */
+const SHOW=4;
+function todaysCats(){
+ let seed=0;for(const ch of today)seed=(seed*31+ch.charCodeAt(0))>>>0;
+ const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+ const a=[...CATS.keys()];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a.slice(0,SHOW);
+}
+const DAY_CATS=todaysCats();
+const band=g=>g<3?'E':g<6?'J':'H';
+
+/* 選択肢の小さな絵（すべてオリジナルのSVG） */
+const drop=c=>`<path d="M24 5S10 21 10 30a14 14 0 0 0 28 0C38 21 24 5 24 5Z" fill="${c}"/><ellipse cx="18" cy="30" rx="3" ry="5" fill="#fff" opacity=".5"/>`;
+const ICON={
+ red:drop('#e8453c'),orange:drop('#ff8a3d'),sky:drop('#4aa8e8'),lavender:drop('#9a86d6'),pink:drop('#ef6f9a'),gray:drop('#8b93a3'),
+ rabbit:'<ellipse cx="18" cy="13" rx="4" ry="10" fill="#fff" stroke="#c4c9d4" stroke-width="2"/><ellipse cx="30" cy="13" rx="4" ry="10" fill="#fff" stroke="#c4c9d4" stroke-width="2"/><ellipse cx="18" cy="13" rx="1.6" ry="6" fill="#f7a8bf"/><ellipse cx="30" cy="13" rx="1.6" ry="6" fill="#f7a8bf"/><circle cx="24" cy="31" r="12" fill="#fff" stroke="#c4c9d4" stroke-width="2"/><circle cx="20" cy="29" r="1.7" fill="#333"/><circle cx="28" cy="29" r="1.7" fill="#333"/><path d="M21 34q3 3 6 0" stroke="#333" stroke-width="1.6" fill="none"/><circle cx="16" cy="33" r="2" fill="#f7b6c8"/><circle cx="32" cy="33" r="2" fill="#f7b6c8"/>',
+ dolphin:'<path d="M5 30C9 17 29 10 39 18l5-2-1 6c-2 9-14 14-24 12l-6 6-1-7c-3-1-7-2-7-3Z" fill="#4aa8e8"/><path d="M14 31c8 2 16 1 24-5" stroke="#d9efff" stroke-width="2" fill="none"/><circle cx="35" cy="20" r="1.6" fill="#123"/><path d="M4 42q5 3 10 0t10 0t10 0t10 0" stroke="#7cc3f0" stroke-width="2" fill="none"/>',
+ turtle:'<path d="M7 33a15 13 0 0 1 30 0Z" fill="#5fae6e"/><path d="M14 27h16M22 21v12M15 33l4-9M29 33l-4-9" stroke="#3f8a50" stroke-width="1.5"/><circle cx="41" cy="29" r="5" fill="#9ccf7a"/><circle cx="42.5" cy="28" r="1.1" fill="#222"/><rect x="10" y="32" width="6" height="7" rx="2.5" fill="#9ccf7a"/><rect x="28" y="32" width="6" height="7" rx="2.5" fill="#9ccf7a"/>',
+ sloth:'<path d="M3 8h42" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><path d="M15 8v9M33 8v9" stroke="#a07850" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="29" r="13" fill="#a07850"/><ellipse cx="24" cy="31" rx="9.5" ry="7.5" fill="#ecd9b8"/><ellipse cx="19.5" cy="29" rx="3.2" ry="2.2" fill="#5a3a20"/><ellipse cx="28.5" cy="29" rx="3.2" ry="2.2" fill="#5a3a20"/><path d="M18 29.5h3M27 29.5h3" stroke="#ecd9b8" stroke-width="1.2"/><circle cx="24" cy="33" r="1.5" fill="#333"/><path d="M22 36q2 1 4 0" stroke="#333" fill="none"/>',
+ hedgehog:'<path d="M6 36 8 24l4 3 2-11 5 8 4-11 4 10 5-7v10l6-2-2 12Z" fill="#8a6a4a"/><path d="M29 36c0-9 7-13 13-7l4 7Z" fill="#ecd3ab"/><circle cx="38" cy="30" r="1.4" fill="#222"/><circle cx="45.5" cy="35" r="1.6" fill="#222"/><ellipse cx="22" cy="37" rx="16" ry="3" fill="#ecd3ab"/><path d="M41 17q2.5 3.5 0 5q-2.5-1.5 0-5Z" fill="#7cc3f0"/>',
+ raincat:'<path d="M13 25 15 11l7 8ZM35 25 33 11l-7 8Z" fill="#8b93a3"/><circle cx="24" cy="29" r="12" fill="#8b93a3"/><path d="M17 28q2.5 1.5 5 0M26 28q2.5 1.5 5 0" stroke="#222" fill="none" stroke-width="1.6"/><path d="M21 34q3-2 6 0" stroke="#222" fill="none" stroke-width="1.4"/><path d="M5 5v4M43 3v4M40 13v4M6 16v4" stroke="#7cc3f0" stroke-width="2.2" stroke-linecap="round"/>',
+ sportscar:'<path d="M3 33v-5l9-3 8-7h12l8 7 5 2v6Z" fill="#e8453c"/><path d="M21 20h10l6 5H15Z" fill="#d6ecff"/><circle cx="13" cy="34" r="5" fill="#222"/><circle cx="36" cy="34" r="5" fill="#222"/><circle cx="13" cy="34" r="2" fill="#c8ccd4"/><circle cx="36" cy="34" r="2" fill="#c8ccd4"/><path d="M42 28h3" stroke="#ffd27a" stroke-width="2"/>',
+ bullettrain:'<path d="M2 35V22h25c9 0 16 6 19 13Z" fill="#f4f6fa" stroke="#9aa4b5" stroke-width="1.5"/><path d="M2 31h43" stroke="#2f6fd6" stroke-width="3"/><path d="M30 23c5 1 9 4 11 6H30Z" fill="#2b3a55"/><rect x="5" y="24" width="5" height="4" rx="1" fill="#2b3a55"/><rect x="13" y="24" width="5" height="4" rx="1" fill="#2b3a55"/><rect x="21" y="24" width="5" height="4" rx="1" fill="#2b3a55"/><path d="M0 40h48" stroke="#888" stroke-width="2"/>',
+ tram:'<path d="M24 4v8M17 4h14" stroke="#666" stroke-width="2"/><rect x="8" y="12" width="32" height="25" rx="5" fill="#4aa8e8"/><rect x="12" y="16" width="10" height="8" rx="1.5" fill="#e8f4ff"/><rect x="26" y="16" width="10" height="8" rx="1.5" fill="#e8f4ff"/><rect x="8" y="28" width="32" height="3" fill="#fff"/><circle cx="15" cy="39" r="3" fill="#333"/><circle cx="33" cy="39" r="3" fill="#333"/>',
+ bus:'<rect x="3" y="17" width="38" height="20" rx="4" fill="#f2c14e"/><rect x="7" y="21" width="7" height="7" rx="1" fill="#e8f4ff"/><rect x="17" y="21" width="7" height="7" rx="1" fill="#e8f4ff"/><rect x="27" y="21" width="9" height="7" rx="1" fill="#e8f4ff"/><circle cx="12" cy="38" r="4" fill="#333"/><circle cx="32" cy="38" r="4" fill="#333"/><text x="33" y="13" font-size="10" font-weight="900" fill="#9a86d6">Z</text><text x="41" y="7" font-size="7" font-weight="900" fill="#9a86d6">z</text>',
+ plane:'<path d="M24 3c2 0 3 3 3 6v8l16 9v4l-16-5v10l5 4v3l-8-2-8 2v-3l5-4V25L5 30v-4l16-9V9c0-3 1-6 3-6Z" fill="#ef6f9a"/><circle cx="24" cy="10" r="1.6" fill="#fff"/>',
+ jam:'<path d="M2 32v-4l4-1 4-5h8l4 5v5Z" fill="#8b93a3"/><path d="M25 32v-4l4-1 4-5h8l4 5v5Z" fill="#8b93a3" opacity=".7"/><circle cx="8" cy="33" r="3" fill="#333"/><circle cx="18" cy="33" r="3" fill="#333"/><circle cx="31" cy="33" r="3" fill="#333"/><circle cx="41" cy="33" r="3" fill="#333"/><rect x="18" y="3" width="12" height="11" rx="3" fill="#444"/><circle cx="21.5" cy="8.5" r="2.2" fill="#e8453c"/><circle cx="26.5" cy="8.5" r="2.2" fill="#666"/>',
+ sunny:'<g stroke="#ffb347" stroke-width="3" stroke-linecap="round"><path d="M24 2v6M24 40v6M2 24h6M40 24h6M8 8l4 4M36 36l4 4M40 8l-4 4M8 40l4-4"/></g><circle cx="24" cy="24" r="12" fill="#ff8a3d"/><circle cx="20" cy="22" r="1.7" fill="#222"/><circle cx="28" cy="22" r="1.7" fill="#222"/><path d="M19 27q5 5 10 0" stroke="#222" stroke-width="1.8" fill="none"/>',
+ squirrel:'<path d="M30 42c11-2 15-13 11-23-3-8-13-8-13 0 0 6 6 7 6 13" fill="#d9822b"/><ellipse cx="18" cy="38" rx="8" ry="6" fill="#e89a45"/><circle cx="18" cy="27" r="9" fill="#e89a45"/><path d="M8 20h20l-3-6H11Z" fill="#7a6a3a"/><path d="M7 20h22" stroke="#5a4a2a" stroke-width="2"/><circle cx="15" cy="26" r="1.5" fill="#222"/><circle cx="22" cy="26" r="1.5" fill="#222"/><circle cx="18.5" cy="30" r="1.3" fill="#5a3a20"/>',
+ cloud:'<path d="M12 37a8 8 0 0 1 0-16 10 10 0 0 1 19-3 9 9 0 0 1 6 19Z" fill="#fff" stroke="#9cc9ee" stroke-width="2"/><circle cx="20" cy="27" r="1.6" fill="#333"/><circle cx="28" cy="27" r="1.6" fill="#333"/><path d="M21 31q3 2.5 6 0" stroke="#333" stroke-width="1.5" fill="none"/><circle cx="16" cy="30" r="2" fill="#f7b6c8"/><circle cx="32" cy="30" r="2" fill="#f7b6c8"/>',
+ pillow:'<path d="M24 8v5" stroke="#9a86d6" stroke-width="2"/><circle cx="24" cy="6" r="2.8" fill="#ffd27a"/><path d="M8 19q16-8 32 0q4 10 0 20q-16 6-32 0q-4-10 0-20Z" fill="#c9bdf0"/><path d="M15 28q3 2 6 0M27 28q3 2 6 0" stroke="#4a3d7a" stroke-width="1.8" fill="none"/><ellipse cx="24" cy="34" rx="2" ry="1.4" fill="#4a3d7a"/>',
+ wizard:'<path d="M24 3 34 29H14Z" fill="#6c5bd6"/><path d="M22 12l1.2 2.4 2.6.3-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.3Z" fill="#ffcf3f"/><path d="M9 29h30" stroke="#6c5bd6" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="37" r="7" fill="#ffd9b8"/><circle cx="21.5" cy="36" r="1.2" fill="#222"/><circle cx="26.5" cy="36" r="1.2" fill="#222"/><path d="M22.5 40h3" stroke="#222" stroke-width="1.2"/><path d="M37 45l6-13" stroke="#7a5230" stroke-width="2"/><circle cx="43.5" cy="31" r="2" fill="#ffcf3f"/>',
+ robot:'<path d="M24 5v6" stroke="#666" stroke-width="2"/><circle cx="24" cy="4" r="2.2" fill="#e8453c"/><rect x="11" y="11" width="26" height="22" rx="5" fill="#b8c0cc"/><circle cx="19" cy="21" r="3.2" fill="#fff"/><circle cx="29" cy="21" r="3.2" fill="#fff"/><circle cx="19" cy="21" r="1.5" fill="#333"/><circle cx="29" cy="21" r="1.5" fill="#333"/><path d="M19 28h10" stroke="#555" stroke-width="2"/><path d="M2 38q6-3 12 0t12 0t12 0t10 0M4 44q6-3 12 0t12 0t12 0" stroke="#aab2c0" stroke-width="2.5" fill="none"/><text x="39" y="12" font-size="11" font-weight="900" fill="#666">?</text>'
+};
+
+/* 追加の分類：天気・朝ごはん・楽器・植物 */
+Object.assign(ICON,{
+ clear:'<g stroke="#ffb347" stroke-width="3" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M39 9l-4 4M9 39l4-4"/></g><circle cx="24" cy="24" r="11" fill="#ff8a3d"/>',
+ rainbow:'<path d="M4 38a20 20 0 0 1 40 0" stroke="#e8453c" stroke-width="4" fill="none"/><path d="M9 38a15 15 0 0 1 30 0" stroke="#ffb347" stroke-width="4" fill="none"/><path d="M14 38a10 10 0 0 1 20 0" stroke="#3fae6e" stroke-width="4" fill="none"/><path d="M19 38a5 5 0 0 1 10 0" stroke="#4aa8e8" stroke-width="4" fill="none"/><ellipse cx="7" cy="39" rx="6" ry="4" fill="#fff" stroke="#c4c9d4"/><ellipse cx="41" cy="39" rx="6" ry="4" fill="#fff" stroke="#c4c9d4"/>',
+ breeze:'<path d="M4 16h24a5 5 0 1 0-5-5M4 26h34a5 5 0 1 1-5 5M8 36h16" stroke="#7cc3f0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 12c3-2 6 0 6 3-3 1-5 0-6-3Z" fill="#3fae6e"/>',
+ stars:'<rect x="0" y="0" width="48" height="48" rx="10" fill="#2b3a6e"/><path d="M30 10a12 12 0 1 0 8 20 10 10 0 1 1-8-20Z" fill="#ffd27a"/><circle cx="12" cy="12" r="1.5" fill="#fff"/><circle cx="18" cy="30" r="1.2" fill="#fff"/><circle cx="10" cy="38" r="1.5" fill="#fff"/>',
+ thunder:'<path d="M12 26a8 8 0 0 1 2-15 11 11 0 0 1 20-2 8 8 0 0 1 2 17Z" fill="#b8c0cc"/><path d="M26 24l-6 10h6l-4 10 10-13h-6l4-7Z" fill="#ffcf3f"/>',
+ raincloud:'<path d="M12 28a8 8 0 0 1 2-15 11 11 0 0 1 20-2 8 8 0 0 1 2 17Z" fill="#8b93a3"/><path d="M16 33l-2 5M24 33l-2 5M32 33l-2 5" stroke="#7cc3f0" stroke-width="2.5" stroke-linecap="round"/>',
+ egg:'<path d="M8 26c-2-9 6-16 14-14 4-5 14-3 16 3 6 2 6 11 0 14-3 7-12 9-18 6-6 2-12-2-12-9Z" fill="#fff" stroke="#e3e7ef" stroke-width="2"/><circle cx="24" cy="25" r="8" fill="#ffb347"/><circle cx="21.5" cy="22.5" r="2" fill="#fff" opacity=".7"/>',
+ pancake:'<ellipse cx="24" cy="38" rx="20" ry="5" fill="#e3e7ef"/><ellipse cx="24" cy="33" rx="17" ry="5" fill="#d9822b"/><ellipse cx="24" cy="27" rx="17" ry="5" fill="#e89a45"/><ellipse cx="24" cy="21" rx="17" ry="5" fill="#f2b36a"/><rect x="18" y="15" width="12" height="6" rx="1.5" fill="#fff4c2"/><path d="M14 22q2 6 0 9M34 22q2 5 0 8" stroke="#c2711f" stroke-width="2" fill="none"/>',
+ onigiri:'<path d="M24 6c6 0 18 22 18 30 0 4-3 6-7 6H13c-4 0-7-2-7-6 0-8 12-30 18-30Z" fill="#fff" stroke="#e3e7ef" stroke-width="2"/><rect x="14" y="30" width="20" height="12" rx="1" fill="#2b3a2e"/><circle cx="18" cy="23" r="1.4" fill="#333"/><circle cx="30" cy="23" r="1.4" fill="#333"/><path d="M22 26q2 2 4 0" stroke="#333" fill="none"/>',
+ soup:'<path d="M6 22h36c0 11-8 18-18 18S6 33 6 22Z" fill="#ff8a3d"/><path d="M6 22h36" stroke="#d9682a" stroke-width="2"/><path d="M16 16q-2-4 0-8M24 16q-2-4 0-8M32 16q-2-4 0-8" stroke="#c4c9d4" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M38 14l6-8" stroke="#9aa4b5" stroke-width="3" stroke-linecap="round"/>',
+ soda:'<path d="M14 10h20l-3 34H17Z" fill="#e8f4ff" stroke="#9cc9ee" stroke-width="2"/><path d="M15.5 18h17l-2.3 26H17.8Z" fill="#ef6f9a"/><circle cx="21" cy="34" r="1.6" fill="#fff"/><circle cx="27" cy="27" r="1.3" fill="#fff"/><circle cx="23" cy="23" r="1" fill="#fff"/><path d="M28 10l4-8h4" stroke="#3fae6e" stroke-width="2.5" fill="none"/>',
+ toast:'<path d="M10 20c-6 0-6-12 4-12h20c10 0 10 12 4 12v20H10Z" fill="#e8b36a"/><path d="M14 20c-3 0-3-8 3-8h14c6 0 6 8 3 8v16H14Z" fill="#f6dca8"/><path d="M20 26q4-2 8 0" stroke="#b08a50" stroke-width="1.5" fill="none"/><circle cx="19" cy="22" r="1" fill="#b08a50"/><circle cx="29" cy="22" r="1" fill="#b08a50"/>',
+ drum:'<ellipse cx="24" cy="18" rx="16" ry="6" fill="#fff" stroke="#9aa4b5" stroke-width="2"/><path d="M8 18v16c0 3 7 6 16 6s16-3 16-6V18" fill="#e8453c"/><path d="M8 22l8 14 8-14 8 14 8-14" stroke="#ffd27a" stroke-width="2" fill="none"/><path d="M30 12l12-10M18 12L8 3" stroke="#a07850" stroke-width="2.5" stroke-linecap="round"/>',
+ trumpet:'<path d="M4 22h24l12-10v24L28 26H4Z" fill="#ffcf3f"/><rect x="12" y="14" width="3" height="8" fill="#e0a92a"/><rect x="18" y="14" width="3" height="8" fill="#e0a92a"/><rect x="24" y="14" width="3" height="8" fill="#e0a92a"/><path d="M42 10q4 3 0 6M44 30q4 3 0 6" stroke="#ff8a3d" stroke-width="2" fill="none"/>',
+ cello:'<path d="M24 2v12" stroke="#5a3a20" stroke-width="3"/><path d="M24 12c-6 0-9 4-8 8 1 3-4 4-4 10 0 8 6 14 12 14s12-6 12-14c0-6-5-7-4-10 1-4-2-8-8-8Z" fill="#c2711f"/><path d="M19 26q-2 2 0 4M29 26q2 2 0 4" stroke="#5a3a20" stroke-width="1.5" fill="none"/><path d="M22 14v26M26 14v26" stroke="#f6dca8" stroke-width=".8"/><path d="M24 44v3" stroke="#333" stroke-width="2"/><path d="M6 20l36 16" stroke="#8b6a4a" stroke-width="1.5"/>',
+ musicbox:'<rect x="8" y="22" width="32" height="18" rx="3" fill="#9a86d6"/><path d="M8 22l4-8h24l4 8Z" fill="#c9bdf0"/><circle cx="42" cy="31" r="3" fill="#ffd27a"/><path d="M14 10q2-4 4 0M30 6v6" stroke="#4a3d7a" stroke-width="1.5" fill="none"/><circle cx="29" cy="12" r="2" fill="#4a3d7a"/><text x="17" y="35" font-size="9" fill="#fff" font-weight="900">z z</text>',
+ piano:'<rect x="4" y="14" width="40" height="22" rx="2" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M10 14v22M16 14v22M22 14v22M28 14v22M34 14v22M40 14v22" stroke="#1d2433" stroke-width="1"/><g fill="#1d2433"><rect x="8" y="14" width="4" height="12"/><rect x="14" y="14" width="4" height="12"/><rect x="26" y="14" width="4" height="12"/><rect x="32" y="14" width="4" height="12"/><rect x="38" y="14" width="4" height="12"/></g><path d="M40 6q3 2 0 5" stroke="#ef6f9a" stroke-width="2" fill="none"/>',
+ recorder:'<path d="M10 40L36 8l4 3-26 32Z" fill="#f6dca8" stroke="#c9a46a" stroke-width="1.5"/><circle cx="20" cy="29" r="1.6" fill="#8a6a4a"/><circle cx="24" cy="24" r="1.6" fill="#8a6a4a"/><circle cx="28" cy="19" r="1.6" fill="#8a6a4a"/><text x="32" y="38" font-size="13" font-weight="900" fill="#8b93a3">?</text>',
+ sunflower:'<path d="M24 28v18" stroke="#3fae6e" stroke-width="3"/><path d="M24 40q-8-2-10-8 8 0 10 8Z" fill="#3fae6e"/><g fill="#ffcf3f"><ellipse cx="24" cy="8" rx="4" ry="7"/><ellipse cx="24" cy="32" rx="4" ry="7" transform="rotate(0)"/><ellipse cx="12" cy="20" rx="7" ry="4"/><ellipse cx="36" cy="20" rx="7" ry="4"/><ellipse cx="15.5" cy="11.5" rx="4" ry="7" transform="rotate(-45 15.5 11.5)"/><ellipse cx="32.5" cy="11.5" rx="4" ry="7" transform="rotate(45 32.5 11.5)"/><ellipse cx="15.5" cy="28.5" rx="4" ry="7" transform="rotate(45 15.5 28.5)"/><ellipse cx="32.5" cy="28.5" rx="4" ry="7" transform="rotate(-45 32.5 28.5)"/></g><circle cx="24" cy="20" r="7" fill="#8a5a2a"/>',
+ sprout:'<path d="M6 40h36" stroke="#a07850" stroke-width="5" stroke-linecap="round"/><path d="M24 38V22" stroke="#3fae6e" stroke-width="3"/><path d="M24 24c-2-8-12-10-16-6 2 6 10 8 16 6Z" fill="#5fc47e"/><path d="M24 22c2-8 12-10 16-6-2 6-10 8-16 6Z" fill="#3fae6e"/>',
+ tree:'<rect x="21" y="28" width="6" height="16" fill="#8a5a2a"/><circle cx="24" cy="18" r="13" fill="#3fae6e"/><circle cx="14" cy="24" r="8" fill="#5fc47e"/><circle cx="34" cy="24" r="8" fill="#5fc47e"/><path d="M6 44h36" stroke="#9ccf7a" stroke-width="3" stroke-linecap="round"/>',
+ bud:'<path d="M24 26v20" stroke="#3fae6e" stroke-width="3"/><path d="M24 36q8-2 10-8-8 0-10 8Z" fill="#5fc47e"/><path d="M24 4c6 6 8 14 0 22-8-8-6-16 0-22Z" fill="#f7a8bf"/><path d="M24 26c-4-2-7-6-6-10M24 26c4-2 7-6 6-10" stroke="#3fae6e" stroke-width="2.5" fill="none"/><text x="34" y="12" font-size="8" font-weight="900" fill="#9a86d6">z</text>',
+ dandelion:'<path d="M20 44c0-12 2-20 4-26" stroke="#3fae6e" stroke-width="2.5" fill="none"/><circle cx="24" cy="16" r="10" fill="#fff" stroke="#e3e7ef" stroke-width="1.5"/><g stroke="#c4c9d4" stroke-width="1"><path d="M24 16l-7-7M24 16l7-7M24 16l-9 2M24 16l9 2M24 16l-5 8M24 16l5 8M24 16V6"/></g><circle cx="24" cy="16" r="2" fill="#ffcf3f"/><path d="M38 8l3-3M41 12l4-1M36 4l1-3" stroke="#c4c9d4" stroke-width="1.5" stroke-linecap="round"/>',
+ hydrangea:'<g fill="#9a86d6"><circle cx="18" cy="16" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="24" cy="10" r="6"/><circle cx="14" cy="25" r="6"/><circle cx="34" cy="25" r="6"/><circle cx="24" cy="22" r="7" fill="#7cc3f0"/></g><path d="M24 30v14" stroke="#3fae6e" stroke-width="3"/><path d="M24 38q-10 0-14-6 9-2 14 6Z" fill="#3fae6e"/><path d="M40 34l-1 3M44 38l-1 3M38 42l-1 3" stroke="#7cc3f0" stroke-width="2" stroke-linecap="round"/>'
+});
+
+const svg=n=>`<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[n]||''}</svg>`;
+
+/* ラッキーアイテム・アクションの絵（言語ファイルの luckyItem / luckyAction と同じ順番） */
+const LUCKY_ITEM_ICONS=[
+ '<rect x="8" y="16" width="32" height="16" rx="3" fill="#fff" stroke="#9aa4b5" stroke-width="2" transform="rotate(-15 24 24)"/><rect x="8" y="16" width="12" height="16" rx="3" fill="#4aa8e8" transform="rotate(-15 24 24)"/>',
+ '<path d="M8 10h32v28H8Z" fill="#f7b6c8"/><path d="M8 10h32v28H8Z" fill="none" stroke="#ef6f9a" stroke-width="2" stroke-dasharray="3 3"/><path d="M8 24h32M24 10v28" stroke="#fff" stroke-width="3"/>',
+ '<path d="M12 40l4-10 20-20 6 6-20 20Z" fill="#2f6fd6"/><path d="M12 40l4-10 6 6Z" fill="#ffd9b8"/><path d="M12 40l1.5-4 2.5 2.5Z" fill="#1d2433"/><path d="M33 13l6 6" stroke="#9cc9ee" stroke-width="3"/>',
+ '<rect x="15" y="6" width="18" height="6" rx="2" fill="#555"/><rect x="13" y="12" width="22" height="31" rx="7" fill="#4aa8e8"/><rect x="17" y="20" width="4" height="16" rx="2" fill="#fff" opacity=".5"/>',
+ '<path d="M14 4h20v38l-10-7-10 7Z" fill="#ef6f9a"/><circle cx="24" cy="12" r="3" fill="#fff"/><path d="M24 4V0" stroke="#ff8a3d" stroke-width="2"/>',
+ '<path d="M14 4h12v20l10 8c4 4 0 11-5 9l-14-8c-3-2-3-5-3-8Z" fill="#ff8a3d"/><path d="M14 9h12M14 14h12" stroke="#fff" stroke-width="2.5"/>',
+ '<rect x="10" y="6" width="28" height="36" rx="3" fill="#fff" stroke="#9aa4b5" stroke-width="2"/><path d="M16 16h16M16 22h16M16 28h10" stroke="#9cc9ee" stroke-width="2"/><path d="M38 34l-6 8h6Z" fill="#ffd27a"/><path d="M10 6v36" stroke="#e8453c" stroke-width="3"/>',
+ '<path d="M4 34c0-6 2-12 8-14l8 2 6 6 14 2c4 1 5 4 5 7v3H4Z" fill="#4aa8e8"/><path d="M4 38h41v4H4Z" fill="#fff" stroke="#9aa4b5" stroke-width="1.5"/><path d="M18 26l3 3M22 24l3 3" stroke="#fff" stroke-width="2"/>',
+ '<rect x="18" y="4" width="12" height="40" rx="4" fill="#8b93a3"/><circle cx="24" cy="24" r="12" fill="#fff" stroke="#2f6fd6" stroke-width="3"/><path d="M24 17v7l5 3" stroke="#1d2433" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+ '<rect x="6" y="16" width="36" height="22" rx="4" fill="#9cc9ee"/><path d="M14 16c2-8 18-8 20 0" fill="#fff" stroke="#c4c9d4" stroke-width="2"/><rect x="18" y="24" width="12" height="6" rx="2" fill="#fff" opacity=".7"/>',
+ '<rect x="8" y="12" width="22" height="22" rx="2" fill="#ffd27a" transform="rotate(-8 19 23)"/><rect x="18" y="16" width="22" height="22" rx="2" fill="#ef6f9a"/><path d="M22 23h14M22 28h10" stroke="#fff" stroke-width="2"/>',
+ '<path d="M14 6h20l8 8-4 6v22H10V20l-4-6Z" fill="#9a86d6"/><path d="M20 6l4 10 4-10" fill="#fff"/><path d="M24 16v26" stroke="#7a68bf" stroke-width="2"/><circle cx="27" cy="22" r="1.5" fill="#fff"/><circle cx="27" cy="29" r="1.5" fill="#fff"/><circle cx="27" cy="36" r="1.5" fill="#fff"/>',
+ '<rect x="4" y="18" width="40" height="12" rx="2" fill="#ffd27a"/><path d="M9 18v5M14 18v3M19 18v5M24 18v3M29 18v5M34 18v3M39 18v5" stroke="#8a6a20" stroke-width="1.5"/>',
+ '<path d="M12 40l4-10 20-20 6 6-20 20Z" fill="#3fae6e"/><path d="M12 40l4-10 6 6Z" fill="#ffd9b8"/><path d="M12 40l1.5-4 2.5 2.5Z" fill="#1d2433"/><path d="M33 13l6 6" stroke="#b6e6c4" stroke-width="3"/>',
+ '<path d="M8 12c10 6 22 6 32 0v10c-10 6-22 6-32 0Z" fill="#e8453c"/><path d="M28 20v20h8V19Z" fill="#e8453c"/><path d="M28 34h8M28 38h8" stroke="#ffd27a" stroke-width="2"/><path d="M12 15v8M18 17v8M24 17v8" stroke="#ffd27a" stroke-width="1.5" opacity=".7"/>',
+ '<path d="M10 22v-8a3 3 0 0 1 6 0v6-10a3 3 0 0 1 6 0v10-8a3 3 0 0 1 6 0v12c0 10-4 16-11 16S10 34 10 26Z" fill="#ff8a3d"/><path d="M10 36h17v6H10Z" fill="#fff" opacity=".8"/><path d="M34 22v-4a3 3 0 0 1 6 0v8" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>',
+ '<rect x="4" y="16" width="40" height="16" rx="8" fill="#f2c9a0" transform="rotate(-25 24 24)"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#fbe3c8" transform="rotate(-25 24 24)"/><g fill="#d9a77a"><circle cx="21" cy="24" r="1"/><circle cx="25" cy="22" r="1"/><circle cx="27" cy="26" r="1"/></g>',
+ '<rect x="4" y="16" width="40" height="18" rx="9" fill="#4aa8e8"/><path d="M4 25h40" stroke="#2f6fd6" stroke-width="1.5"/><rect x="21" y="12" width="6" height="8" rx="2" fill="#ffd27a"/><path d="M10 16l2-6 2 6" fill="#ff8a3d"/>',
+ '<path d="M10 16c0-6 6-10 14-10s14 4 14 10v24c0 2-2 4-4 4H14c-2 0-4-2-4-4Z" fill="#e8453c"/><rect x="15" y="26" width="18" height="12" rx="3" fill="#c7352d"/><path d="M15 30h18" stroke="#ffd27a" stroke-width="2"/><path d="M18 6c0-3 12-3 12 0" stroke="#7a2520" stroke-width="2.5" fill="none"/>',
+ '<rect x="10" y="8" width="28" height="34" rx="3" fill="#7cc3f0"/><path d="M10 34h28" stroke="#fff" stroke-width="3"/><path d="M10 38h28" stroke="#fff" stroke-width="1.5"/><path d="M14 8v26M20 8v26M26 8v26M32 8v26" stroke="#9fd3f5" stroke-width="1"/>'
+];
+const LUCKY_ACT_ICONS=[
+ '<path d="M6 10h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H20l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="#ff8a3d"/><circle cx="13" cy="21" r="2.5" fill="#fff"/><circle cx="21" cy="21" r="2.5" fill="#fff"/><circle cx="29" cy="21" r="2.5" fill="#fff"/>',
+ '<path d="M4 16h22a5 5 0 1 0-5-5M4 24h34a5 5 0 1 1-5 5M4 32h18" stroke="#4aa8e8" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ '<circle cx="24" cy="12" r="5" fill="#ff8a3d"/><path d="M24 18v14M24 32l-6 12M24 32l6 12M24 20l-10-14M24 20l10-14" stroke="#ff8a3d" stroke-width="4" stroke-linecap="round"/>',
+ '<rect x="8" y="6" width="32" height="36" rx="2" fill="#fff" stroke="#9aa4b5" stroke-width="2.5"/><rect x="11" y="9" width="12" height="14" fill="#9cc9ee"/><rect x="25" y="9" width="12" height="14" fill="#9cc9ee"/><rect x="11" y="25" width="12" height="14" fill="#b6e6c4"/><rect x="25" y="25" width="12" height="14" fill="#b6e6c4"/><circle cx="31" cy="15" r="3" fill="#ffd27a"/>',
+ '<ellipse cx="16" cy="34" rx="5" ry="8" fill="#8b93a3"/><circle cx="16" cy="23" r="2.5" fill="#8b93a3"/><ellipse cx="31" cy="18" rx="5" ry="8" fill="#8b93a3" opacity=".6"/><circle cx="31" cy="7" r="2.5" fill="#8b93a3" opacity=".6"/>',
+ '<circle cx="24" cy="26" r="16" fill="#fff" stroke="#e8453c" stroke-width="3"/><path d="M24 16v10l7 4" stroke="#1d2433" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="11" cy="9" r="5" fill="#e8453c"/><circle cx="37" cy="9" r="5" fill="#e8453c"/>',
+ '<path d="M30 40c-4 0-5-4-7-6-3-3-9-6-9-14a12 12 0 0 1 24 0c0 4-2 6-4 7" stroke="#ff8a3d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 20a6 6 0 0 1 12 0" stroke="#ff8a3d" stroke-width="3" fill="none"/><path d="M42 14q3 4 0 8M44 10q6 8 0 16" stroke="#4aa8e8" stroke-width="2" fill="none"/>',
+ '<circle cx="24" cy="24" r="18" fill="#ffd27a"/><circle cx="17" cy="20" r="2.5" fill="#5a3a20"/><circle cx="31" cy="20" r="2.5" fill="#5a3a20"/><path d="M14 27q10 11 20 0" stroke="#5a3a20" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="12" cy="28" r="3" fill="#f7a8bf"/><circle cx="36" cy="28" r="3" fill="#f7a8bf"/>',
+ '<rect x="4" y="30" width="40" height="12" rx="2" fill="#fff" stroke="#9aa4b5" stroke-width="2"/><path d="M8 36q4-4 8 0t8 0" stroke="#1d2433" stroke-width="2" fill="none"/><path d="M26 34l2-8 14-18 4 3-14 18Z" fill="#ffb347"/><path d="M26 34l2-8 4 3Z" fill="#ffd9b8"/>',
+ '<path d="M4 42h10v-9h10v-9h10v-9h10v34H4Z" fill="#4aa8e8"/><circle cx="17" cy="20" r="3.5" fill="#ff8a3d"/><path d="M17 24v6l-4 4M17 30l4 3" stroke="#ff8a3d" stroke-width="2.5" stroke-linecap="round"/>',
+ '<path d="M13 8h22l-3 34H16Z" fill="#e8f4ff" stroke="#9cc9ee" stroke-width="2"/><path d="M15 20h18l-2 22H17Z" fill="#7cc3f0"/><circle cx="22" cy="30" r="1.5" fill="#fff"/><circle cx="27" cy="25" r="1" fill="#fff"/>',
+ '<rect x="4" y="26" width="40" height="4" rx="1" fill="#a07850"/><path d="M8 30v14M40 30v14" stroke="#a07850" stroke-width="3"/><rect x="8" y="16" width="6" height="10" fill="#4aa8e8"/><rect x="15" y="14" width="5" height="12" fill="#ef6f9a"/><rect x="21" y="18" width="5" height="8" fill="#ffd27a"/><path d="M33 10l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5Z" fill="#ffcf3f"/>',
+ '<path d="M14 28V12a3 3 0 0 1 6 0v12V8a3 3 0 0 1 6 0v16V10a3 3 0 0 1 6 0v16-8a3 3 0 0 1 6 0v12c0 8-6 14-14 14-6 0-10-3-12-8l-4-10a3 3 0 0 1 5-3Z" fill="#ffd9b8" stroke="#e8b88f" stroke-width="1.5"/><path d="M6 8q-3 4 0 8M42 4q4 5 0 10" stroke="#ff8a3d" stroke-width="2" fill="none"/>',
+ '<circle cx="24" cy="8" r="5" fill="#3fae6e"/><path d="M24 14v18M24 32l-5 12M24 32l5 12M14 20h20" stroke="#3fae6e" stroke-width="4" stroke-linecap="round"/><path d="M40 6v36" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="3 3"/>',
+ '<path d="M14 22c-4-4-10 0-6 5l6 6 6-6c4-5-2-9-6-5Z" fill="#ef6f9a"/><path d="M34 22c-4-4-10 0-6 5l6 6 6-6c4-5-2-9-6-5Z" fill="#ef6f9a"/><path d="M24 8c-4-4-10 0-6 5l6 6 6-6c4-5-2-9-6-5Z" fill="#e8453c"/>',
+ '<circle cx="34" cy="14" r="7" fill="#ffd27a"/><path d="M8 26a6 6 0 0 1 2-12 8 8 0 0 1 15-2 6 6 0 0 1 4 12Z" fill="#fff" stroke="#9cc9ee" stroke-width="2"/><path d="M24 44V32M18 37l6-6 6 6" stroke="#4aa8e8" stroke-width="3" fill="none" stroke-linecap="round"/>'
+];
+const icon48=s=>s?`<svg viewBox="0 0 48 48" aria-hidden="true">${s}</svg>`:'';
+
+let prof=store.get('profile',null);
+let code=store.get('lang',null);
+if(!LANGS[code]) code=(navigator.language||'').toLowerCase().startsWith('ja')||!LANGS.en?'ja':'en';
+let T=LANGS[code], tab=0;
+
+/* 同じ引用・励まし・予言をくり返さない（言語ごとに記録） */
+function pick(key,n){
+ key='used_'+code+'_'+key;
+ let used=store.get(key,[]).filter(i=>i<n);
+ let free=[...Array(n).keys()].filter(i=>!used.includes(i));
+ if(!free.length){used=[];free=[...Array(n).keys()]}
+ const i=free[Math.floor(Math.random()*free.length)];
+ used.push(i);store.set(key,used);return i;
+}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const show=id=>{for(const s of ['setup','ask','result','did','tally'])$('#'+s).hidden=s!==id;$('#nav').hidden=!prof||id==='setup';if(id==='setup')$('#inst').hidden=true};
+const call=()=>esc(T.call(prof&&prof.nick||'',prof&&prof.sex||'x'));
+
+function applyLang(){
+ T=LANGS[code];
+ document.documentElement.lang=code;
+ document.title=T.appName;
+ $('#appname').textContent=T.appName;
+ $('#date').textContent=T.date(now);
+ for(const el of document.querySelectorAll('[data-t]'))el.textContent=T.ui[el.dataset.t];
+ $('#nick').placeholder=T.ui.nickPh;
+ $('#gear').setAttribute('aria-label',T.ui.settings);
+ const next=codes[(codes.indexOf(code)+1)%codes.length];
+ $('#langbtn').textContent=LANGS[next].name;
+ $('#langbtn').hidden=codes.length<2;
+ const g=$('#grade').value;
+ $('#grade').innerHTML=T.grades.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');
+ $('#grade').value=g||4;
+ $('#lang').innerHTML=codes.map(c=>`<option value="${c}">${esc(LANGS[c].name)}</option>`).join('');
+ $('#lang').value=code;
+ const c=T.credit||{},u=T.ui,row=(k,v)=>v?`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`:'';
+ $('#credit').innerHTML=row(u.creditBy,c.by)+row(u.creditRegion,c.region)+row(u.creditPurpose,c.purpose)+row(u.creditBase,c.basedOn);
+}
+function setLang(c){code=c;store.set('lang',c);applyLang();if(!$('#did').hidden)openDid();else if(!$('#tally').hidden)openTally();else route()}
+$('#langbtn').addEventListener('click',()=>setLang(codes[(codes.indexOf(code)+1)%codes.length]));
+$('#lang').addEventListener('change',e=>{code=e.target.value;store.set('lang',code);applyLang()});
+
+$('#sex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#sex').children)x.setAttribute('aria-pressed',x===b)});
+function openSetup(){
+ if(prof){$('#nick').value=prof.nick;$('#grade').value=prof.grade;for(const x of $('#sex').children)x.setAttribute('aria-pressed',x.dataset.v===prof.sex)}
+ show('setup');
+}
+$('#saveSetup').addEventListener('click',()=>{setTimeout(renderInstall,0);
+ prof={nick:$('#nick').value.trim().slice(0,12),grade:+$('#grade').value,sex:$('#sex [aria-pressed=true]').dataset.v};
+ store.set('profile',prof);openAsk();
+});
+$('#gear').addEventListener('click',openSetup);
+
+function renderTabs(){
+ $('#tabs').innerHTML=DAY_CATS.map((c,i)=>`<button role="tab" aria-selected="${i===tab}" data-i="${i}">${esc(T.tabs[c])}</button>`).join('');
+ $('#opts').innerHTML=CATS[DAY_CATS[tab]].map(([id],i)=>`<button class="opt" data-i="${i}"><span class="ico">${svg(id)}</span><span><b>${esc(T.items[id][0])}</b><small>${esc(T.items[id][1])}</small></span></button>`).join('');
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.i;renderTabs()}});
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)makeFortune(CATS[DAY_CATS[tab]][+b.dataset.i])});
+function openAsk(){document.documentElement.style.setProperty('--tint','#ffb35c');$('#hello').innerHTML=T.ui.hello(call());renderTabs();show('ask')}
+
+function makeFortune([id,mood]){
+ const b=band(prof.grade);
+ const f={day:today,lang:code,id,mood,b,open:Math.floor(Math.random()*T.open[mood].length),
+  q:pick('q',T.quotes.length),e:pick('e'+b,T.enc[b].length),p:pick('p',T.prophecy.length),
+  rank:Math.floor(Math.random()*T.rank.length),item:Math.floor(Math.random()*T.luckyItem.length),act:Math.floor(Math.random()*T.luckyAction.length)};
+ store.set('today',f);renderResult(f,true);
+}
+const TINT={genki:'#e8453c',waku:'#ff8a3d',calm:'#4aa8e8',sleepy:'#9a86d6',doki:'#ef6f9a',moya:'#8b93a3'};
+function renderResult(f,fresh){
+ document.documentElement.style.setProperty('--tint',TINT[f.mood]);
+ const q=T.quotes[f.q],u=T.ui;
+ $('#result').innerHTML=`<article class="slip">
+ <p class="note" style="text-align:center;margin:0">${u.fortuneOf(call())}</p>
+ <div class="rank">${esc(T.rank[f.rank])}</div>
+ <p class="chosen"><span class="ico">${svg(f.id)}</span>${u.moodLine(esc(T.items[f.id][0]),esc(T.moods[f.mood]))}</p>
+ <div class="blk"><p style="margin:0">${esc(T.open[f.mood][f.open])}</p></div>
+ <div class="blk"><h3>${esc(u.quoteH)}</h3><p class="quote">${u.quote(esc(q[0]))}</p><p class="who">― ${esc(q[1])}</p><p class="mean">${esc(q[2])}</p></div>
+ <div class="blk"><h3>${u.msgFor(call())}</h3><p style="margin:0">${esc(T.enc[f.b][f.e])}</p></div>
+ <div class="blk"><h3>${esc(u.luckyH)}</h3><div class="lucky"><div>${icon48(LUCKY_ITEM_ICONS[f.item])}<span><small>${esc(u.item)}</small>${esc(T.luckyItem[f.item])}</span></div><div>${icon48(LUCKY_ACT_ICONS[f.act])}<span><small>${esc(u.act)}</small>${esc(T.luckyAction[f.act])}</span></div></div></div>
+ <div class="blk"><h3>${esc(u.prophecyH)}</h3><div class="prophecy">${esc(T.prophecy[f.p])}<br>${esc(u.sendoff)}</div></div>
+ </article>
+ <button class="go" id="bye">${esc(u.go)}</button>
+ <div id="byeMsg"></div>
+ ${fresh?'':`<p class="note" style="text-align:center">${esc(u.already)}</p>`}
+`;
+ show('result');
+ $('#bye').addEventListener('click',()=>{$('#byeMsg').innerHTML=`<div class="bye">${esc(u.bye)}</div>`});
+ if(fresh)window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* がんばったこと（10種類）。文言は言語ファイルの deeds にあります */
+const DEEDS=['secret','friend','teacher','club','study','home','greet','challenge','kind','early'];
+const DEED_ICONS={
+ secret:'<rect x="6" y="22" width="36" height="20" rx="3" fill="#c98a4a"/><path d="M6 22l4-10h28l4 10Z" fill="#e0a868"/><rect x="21" y="26" width="6" height="7" rx="1.5" fill="#ffd27a"/><path d="M24 4c-3-4-9-1-6 4l6 6 6-6c3-5-3-8-6-4Z" fill="#ef6f9a"/>',
+ friend:'<circle cx="15" cy="12" r="6" fill="#ff8a3d"/><circle cx="33" cy="12" r="6" fill="#4aa8e8"/><path d="M15 19c-6 0-9 5-9 11v6h18v-6" fill="#ff8a3d"/><path d="M33 19c6 0 9 5 9 11v6H24v-6" fill="#4aa8e8"/><path d="M20 28h8" stroke="#ffd9b8" stroke-width="5" stroke-linecap="round"/><path d="M24 40l-3-3c-2-2 1-5 3-3 2-2 5 1 3 3Z" fill="#e8453c"/>',
+ teacher:'<rect x="8" y="10" width="24" height="30" rx="2" fill="#fff" stroke="#9aa4b5" stroke-width="2"/><rect x="14" y="6" width="24" height="30" rx="2" fill="#fff" stroke="#9aa4b5" stroke-width="2"/><path d="M19 14h14M19 20h14M19 26h9" stroke="#9cc9ee" stroke-width="2"/><path d="M30 34l6 6 10-14" stroke="#3fae6e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ club:'<circle cx="22" cy="26" r="16" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M22 18l6 4-2 7h-8l-2-7Z" fill="#1d2433"/><path d="M22 18v-8M28 22l8-3M26 29l5 7M18 29l-5 7M16 22l-8-3" stroke="#1d2433" stroke-width="1.5"/><path d="M40 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#ffcf3f"/>',
+ study:'<path d="M4 12c7-3 14-3 20 2 6-5 13-5 20-2v28c-7-3-14-3-20 2-6-5-13-5-20-2Z" fill="#fff" stroke="#4aa8e8" stroke-width="2"/><path d="M24 14v28" stroke="#4aa8e8" stroke-width="2"/><path d="M9 20h10M9 26h10M29 20h10M29 26h7" stroke="#9cc9ee" stroke-width="2"/><path d="M34 38l8-14 3 2-8 14-4 1Z" fill="#ffb347"/>',
+ home:'<path d="M6 24L24 8l18 16" stroke="#e8453c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 22v20h26V22L24 11Z" fill="#ffd27a"/><rect x="20" y="30" width="8" height="12" rx="1" fill="#c98a4a"/><path d="M24 24c-2-3-6-1-4 2l4 4 4-4c2-3-2-5-4-2Z" fill="#ef6f9a"/>',
+ greet:'<circle cx="18" cy="26" r="13" fill="#ffd27a"/><circle cx="14" cy="23" r="1.8" fill="#5a3a20"/><circle cx="22" cy="23" r="1.8" fill="#5a3a20"/><path d="M12 29q6 6 12 0" stroke="#5a3a20" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M28 4h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-5 4v-4h-2a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z" fill="#ff8a3d"/><text x="32" y="15" font-size="9" font-weight="900" fill="#fff">!</text><text x="37" y="15" font-size="9" font-weight="900" fill="#fff">!</text>',
+ challenge:'<path d="M2 44L18 16l8 12 6-8 14 24Z" fill="#8b93a3"/><path d="M18 16l-4 7h8Z" fill="#fff"/><path d="M32 20V4" stroke="#5a3a20" stroke-width="2"/><path d="M32 4h12l-4 4 4 4H32Z" fill="#e8453c"/>',
+ kind:'<rect x="14" y="10" width="20" height="16" rx="2" fill="#ef6f9a"/><path d="M24 10v16M14 17h20" stroke="#ffd27a" stroke-width="3"/><path d="M24 10c-3-6-9-4-6 0M24 10c3-6 9-4 6 0" stroke="#ffd27a" stroke-width="2.5" fill="none"/><path d="M2 34c6-6 12-6 16-4h8c2 0 2 4 0 4h-8M2 42c8-2 14 2 22 0l14-8c2-1 0-4-2-3l-10 5" stroke="#e8b88f" stroke-width="3" fill="#ffd9b8" stroke-linejoin="round"/>',
+ early:'<circle cx="24" cy="26" r="15" fill="#fff" stroke="#4aa8e8" stroke-width="3"/><path d="M24 17v9l6 4" stroke="#1d2433" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="10" cy="10" r="5" fill="#4aa8e8"/><circle cx="38" cy="10" r="5" fill="#4aa8e8"/><path d="M14 42l-3 4M34 42l3 4" stroke="#4aa8e8" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="26" r="4" fill="#ffb347"/>'
+};
+
+/* 昨日がんばったことの記録（この端末の中だけに保存） */
+const yday=(()=>{const d=new Date(now);d.setDate(d.getDate()-1);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`})();
+let sel=new Set();
+function renderDeeds(){
+ $('#deedOpts').innerHTML=DEEDS.map(id=>`<button class="opt" data-id="${id}" aria-pressed="${sel.has(id)}"><span class="ico">${icon48(DEED_ICONS[id])}</span><span><b>${esc(T.deeds[id][0])}</b><small>${esc(T.deeds[id][1])}</small></span></button>`).join('');
+ $('#saveDid').textContent=sel.size?T.ui.save(sel.size):T.ui.saveNone;
+}
+function openDid(){
+ const log=store.get('deeds',{});
+ sel=new Set(log[yday]||[]);
+ $('#didNote').textContent=log[yday]?T.ui.didAgain:T.ui.didNote;
+ $('#didMsg').innerHTML='';renderDeeds();show('did');window.scrollTo(0,0);
+}
+$('#deedOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const id=b.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);renderDeeds();$('#didMsg').innerHTML=''});
+$('#saveDid').addEventListener('click',()=>{
+ const log=store.get('deeds',{});log[yday]=[...sel];store.set('deeds',log);
+ const u=T.ui,pickId=[...sel][Math.floor(Math.random()*sel.size)];
+ $('#didMsg').innerHTML=`<div class="praise">${esc(sel.size?u.saved(sel.size):u.savedNone)}${pickId?'<br>'+esc(T.deeds[pickId][2]):''}</div><button class="go" id="toTally">${esc(u.seeTally)}</button>`;
+ $('#toTally').addEventListener('click',openTally);
+});
+$('#didBack').addEventListener('click',route);
+$('#btnDid').addEventListener('click',openDid);
+$('#btnTally').addEventListener('click',openTally);
+function openTally(){
+ const u=T.ui,log=store.get('deeds',{}),cnt={};let total=0,days=0;
+ for(const k in log){const a=(log[k]||[]).filter(id=>DEEDS.includes(id));if(a.length)days++;for(const id of a){cnt[id]=(cnt[id]||0)+1;total++}}
+ let h=`<h2>${esc(u.tallyTitle)}</h2>`;
+ if(!total){h+=`<p>${esc(u.tallyEmpty)}</p><button class="go" id="tGo">${esc(u.btnYesterday)}</button>`}
+ else{
+  const max=Math.max(...DEEDS.map(id=>cnt[id]||0)),top=DEEDS.filter(id=>cnt[id]===max);
+  const tier=T.tiers.filter(t=>total>=t[0]).pop()[1];
+  h+=`<p class="big">${total}</p><p class="note">${esc(u.totalLine(total,days))}</p><div class="praise">${esc(tier)}</div>`;
+  h+=`<h3 class="sub">${esc(u.topH)}</h3><div class="praise"><div class="tops">${top.slice(0,3).map(id=>icon48(DEED_ICONS[id])).join('')}</div>${top.map(id=>esc(T.deeds[id][0])).join('・')}<br>${esc(T.deeds[top[0]][2])}</div>`;
+  h+=[...DEEDS].sort((a,b)=>(cnt[b]||0)-(cnt[a]||0)).map(id=>`<div class="trow">${icon48(DEED_ICONS[id])}<div><b>${esc(T.deeds[id][0])}</b><div class="bar"><i style="width:${Math.round((cnt[id]||0)/max*100)}%"></i></div></div><span class="cnt">${esc(u.times(cnt[id]||0))}</span></div>`).join('');
+ }
+ h+=`<button class="ghost" id="tBack">${esc(u.back)}</button>`;
+ $('#tally').innerHTML=h;show('tally');window.scrollTo(0,0);
+ $('#tBack').addEventListener('click',route);
+ const g=$('#tGo');if(g)g.addEventListener('click',openDid);
+}
+
+/* ホーム画面に追加する案内（アプリとして開いているときは出さない） */
+let installEv=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const SHARE='<svg class="shareic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" stroke="#2f6fd6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11v9h12v-9" stroke="#2f6fd6" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>';
+function renderInstall(){
+ const box=$('#inst'),u=T.ui;
+ if(standalone()||store.get('hideInstall',false)||!prof){box.hidden=true;return}
+ let body;
+ if(installEv) body=`<p style="margin:0">${esc(u.instEasy)}</p><div class="row"><button class="yes" id="instYes">${esc(u.instBtn)}</button><button class="no" id="instNo">${esc(u.instLater)}</button></div>`;
+ else if(ios) body=`<ol>${u.instIos.map(x=>`<li>${esc(x).replace('[share]',SHARE)}</li>`).join('')}</ol><div class="row"><button class="no" id="instNo">${esc(u.instOk)}</button></div>`;
+ else body=`<ol>${u.instAndroid.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="row"><button class="no" id="instNo">${esc(u.instOk)}</button></div>`;
+ box.innerHTML=`<h3>${esc(u.instTitle)}</h3>${body}<p class="note" style="margin:6px 0 0">${esc(u.instParent)}</p>`;
+ box.hidden=false;
+ $('#instNo').addEventListener('click',()=>{store.set('hideInstall',true);box.hidden=true});
+ const y=$('#instYes');if(y)y.addEventListener('click',async()=>{try{installEv.prompt();const r=await installEv.userChoice;if(r&&r.outcome==='accepted'){store.set('hideInstall',true);box.hidden=true}}catch(e){}installEv=null;renderInstall()});
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;renderInstall()});
+addEventListener('appinstalled',()=>{store.set('hideInstall',true);$('#inst').hidden=true});
+function route(){
+ renderInstall();
+ const t=store.get('today',null);
+ if(!prof)openSetup();
+ else if(t&&t.day===today&&t.lang===code&&t.b===band(prof.grade)&&T.quotes[t.q])renderResult(t,false);
+ else openAsk();
+}
+applyLang();route();
+
+/* ホーム画面に追加したとき、電波がなくても開けるようにする */
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
