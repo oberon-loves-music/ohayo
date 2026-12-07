@@ -1,5 +1,7 @@
 # おはよう（Ohayo）
 
+**アプリを開く：https://oberon-loves-music.github.io/ohayo/**
+
 ## 開発の趣旨
 
 子どもたちの将来を、少しでも明るいものにしたい。そんな気持ちから作りました。
@@ -57,6 +59,8 @@
 ---
 
 # Ohayo (Good Morning)
+
+**Open the app: https://oberon-loves-music.github.io/ohayo/**
 
 ## Why this app exists
 
